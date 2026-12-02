@@ -23,6 +23,7 @@ public class UserServiceImpl {
         this.usersClient = usersClient;
     }
 
+
     public Mono<List<UserDto>> getUsersData() {
         Mono<List<UserDto>> userDtoList = usersClient.findAllUsers();
         userDtoList = userDtoList.map(users ->
@@ -181,7 +182,6 @@ public class UserServiceImpl {
     }
 
     /*
-
 🔍 Filtering & Basic Collections
 
 • Find all users whose website ends with .org and collect them into a List.

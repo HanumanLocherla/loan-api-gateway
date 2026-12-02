@@ -50,4 +50,5 @@ public class CorrelationIdGlobalFilter implements GlobalFilter, Ordered {
     public int getOrder() {
         return Ordered.HIGHEST_PRECEDENCE;
     }
+
 }

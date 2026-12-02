@@ -14,7 +14,7 @@ import java.util.List;
 @Component
 public class UsersClient {
 
-    @Value("${api.baseUrl}")
+    @Value("${posts-api.baseUrl}")
     private String baseUrl;
 
     private final WebClient webClient;

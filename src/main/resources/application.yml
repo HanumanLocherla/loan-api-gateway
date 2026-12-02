@@ -25,7 +25,15 @@ spring:
               uri: lb://CUSTOMER-SERVICE
               predicates:
                 - Path=/api/v1/customers/**
-
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:postgresql://localhost:5432/postgres}
+    username: ${R2DBC_USERNAME:postgres}
+    password: ${R2DBC_PASSWORD:postgres}
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
 app:
   security:
     issuer: http://localhost:8080
@@ -68,12 +76,20 @@ logging:
       max-history: 30        # Keeps logs for 30 days before deleting
       max-file-size: 10MB    # Also rolls over if a single day's log exceeds 10MB
 
-# Uncomment when Eureka Server is introduced in a later milestone:
-# eureka:
-#   client:
-#     service-url:
-#       defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+  # Uncomment when Eureka Server is introduced in a later milestone:
+  # eureka:
+  #   client:
+  #     service-url:
+  #       defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
 
-
-api :
-  baseUrl : https://jsonplaceholder.typicode.com
+posts-api:
+  baseUrl: https://jsonplaceholder.typicode.com
+  token: ""
+  timeout: "2s"
+  retry:
+    max-attempts: 3
+    min-backoff: 500ms
+  bulkhead:
+    max-connections: 10
+    max-pending-requests: 20
+    acquire-timeout: 100ms
